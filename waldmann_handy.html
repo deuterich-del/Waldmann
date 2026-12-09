@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAD+0lEQVR4nO3ZTU4DMQwF4N6EHQdgxaW4/7KISqAp7TR/dp6f/SJ5RZNJ/L5MEVwuxuP94/Oq8ivrvKYHuhEqEAz0QVUgCOiDqUAQ0AdRASGgN68CIkBvWgVEgN6sCogAvUkVGAF6gyogAPTmVGAE6I2pgADQm1KBEaA3pAICQG8GWdevN/ge4AjQG0EF/7/QexIAYPgVEQiAANQD8Cr8aggEQABqhS8ATxCgNyAAAiAAAiAAAiAAAhAh/GoISgAYCb4ahPQAVsKvgCA1AIvwsyNICcAy+OwQ0gHwDD8jglQAdoSfDUEKADuDzwaBHgAy/AwIqAGgg8+AgBLASkiWn8sAgQ7Aaigen2dGQAXAIgyvOawIKABYvo495zFCCA/Auuk75jMhCA3Ao9m71mBBEBYA4uZXfBOEBIC49bvWRvc2HQCv4L2eg+5teAARw8+MIByAnmbuDt7y+eje0gNAh7+6D3RvKQCcNTFC8Ct7QveUCsCxkaNQoiDo2T+6wgOIHDzDDU8JYCUgy89lQEAFwOJ2Wn+WHQINAKsgvOawIggPwPoWLs/7HUkghAbgcfOm3gCtQYwgJADP797RNboH6dsgHADP79uZ9YYHGYIwANC3/rRmBtHbIASAKLfeJPxBCOjewwG43/qBG1kRARSAe/ATYZgFP/hsAbAMPyKAxvPLAXALvhUeKvyOPZQC0Itgav5E87veHpYjQPihASzhGWh8c/6m3w1KAjgLcjp4awCbviaQ/YcDOAa7HLwVAIvnDI7yAEyC3w3AGIIAWISPAGCEQABWg0cCMIBQHsBq8//WQQIgQxAGgFX4IQBMQkD0HQ7AMngEgOYZBGBf8E0AxsEPnUkAbMLvWh8Qftf5Xo2B81ED8A7/AYDlK//af0t71lo9Jx0A7+AfABiHPwJg95lTAtgNree1Hf3sYQFkCH8FQFQE4d4AUYO3ALCjD7QAvBsaCYB3P8ICODt0mOA3A7DuBwWA48GtG8cIwKofdABCBg8EgCoqAFvCF4B4tS14AYhX5sEKAAcAt1stAPEBuL7OBSA2APfvcgGIC8A1eAGIDcAq/NtaAlAPwN1aAlALwMNaAsAFwCp4ASAFMIPg5VoCkBdA11oCkBNA91oCwAeghWBoHQHgBPAfw/RcAeAHsIRHAARAAARAAARAAARAAARAAARAAARAAJ4C+BnoTQgAMPxqAG4/b/zJWQDISwCKAzgL8e7njX84ZQ+/PIAjhJX5zJUawDFI5PzIdTkO9GZUwPAFoF49ABCCOvU0fAGoU6cAhCB/vQxfAPJXE4AQ5K2u8IUgZw2FLwS5aip8IchRS+ELAm+ZBS8IXOUWvCDErm3Btwa6EdnLOq9vzo1IBq7vZkQAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAD+0lEQVR4nO3ZTU4DMQwF4N6EHQdgxaW4/7KISqAp7TR/dp6f/SJ5RZNJ/L5MEVwuxuP94/Oq8ivrvKYHuhEqEAz0QVUgCOiDqUAQ0AdRASGgN68CIkBvWgVEgN6sCogAvUkVGAF6gyogAPTmVGAE6I2pgADQm1KBEaA3pAICQG8GWdevN/ge4AjQG0EF/7/QexIAYPgVEQiAANQD8Cr8aggEQABqhS8ATxCgNyAAAiAAAiAAAiAAAhAh/GoISgAYCb4ahPQAVsKvgCA1AIvwsyNICcAy+OwQ0gHwDD8jglQAdoSfDUEKADuDzwaBHgAy/AwIqAGgg8+AgBLASkiWn8sAgQ7Aaigen2dGQAXAIgyvOawIKABYvo495zFCCA/Auuk75jMhCA3Ao9m71mBBEBYA4uZXfBOEBIC49bvWRvc2HQCv4L2eg+5teAARw8+MIByAnmbuDt7y+eje0gNAh7+6D3RvKQCcNTFC8Ct7QveUCsCxkaNQoiDo2T+6wgOIHDzDDU8JYCUgy89lQEAFwOJ2Wn+WHQINAKsgvOawIggPwPoWLs/7HUkghAbgcfOm3gCtQYwgJADP797RNboH6dsgHADP79uZ9YYHGYIwANC3/rRmBtHbIASAKLfeJPxBCOjewwG43/qBG1kRARSAe/ATYZgFP/hsAbAMPyKAxvPLAXALvhUeKvyOPZQC0Itgav5E87veHpYjQPihASzhGWh8c/6m3w1KAjgLcjp4awCbviaQ/YcDOAa7HLwVAIvnDI7yAEyC3w3AGIIAWISPAGCEQABWg0cCMIBQHsBq8//WQQIgQxAGgFX4IQBMQkD0HQ7AMngEgOYZBGBf8E0AxsEPnUkAbMLvWh8Qftf5Xo2B81ED8A7/AYDlK//af0t71lo9Jx0A7+AfABiHPwJg95lTAtgNree1Hf3sYQFkCH8FQFQE4d4AUYO3ALCjD7QAvBsaCYB3P8ICODt0mOA3A7DuBwWA48GtG8cIwKofdABCBg8EgCoqAFvCF4B4tS14AYhX5sEKAAcAt1stAPEBuL7OBSA2APfvcgGIC8A1eAGIDcAq/NtaAlAPwN1aAlALwMNaAsAFwCp4ASAFMIPg5VoCkBdA11oCkBNA91oCwAeghWBoHQHgBPAfw/RcAeAHsIRHAARAAARAAARAAARAAARAAARAAARAAJ4C+BnoTQgAMPxqAG4/b/zJWQDISwCKAzgL8e7njX84ZQ+/PIAjhJX5zJUawDFI5PzIdTkO9GZUwPAFoF49ABCCOvU0fAGoU6cAhCB/vQxfAPJXE4AQ5K2u8IUgZw2FLwS5aip8IchRS+ELAm+ZBS8IXOUWvCDErm3Btwa6EdnLOq9vzo1IBq7vZkQAAAAASUVORK5CYII=">
+<link rel="manifest" href="manifest.json">
+<title>WALDMANN Handy-App (Creator: MARS)</title>
+<style>
+  :root { --g:#2f5d3a; --gl:#e8f3eb; --o:#e65100; --bg:#f4f6f4; --card:#ffffff; --txt:#1e293b; --mut:#64748b; --bd:#cbd5e1; }
+  * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--txt); padding-bottom:90px; }
+  header { background:linear-gradient(135deg,#1f3d27,var(--g)); color:#fff; padding:14px 16px; position:sticky; top:0; z-index:100; box-shadow:0 2px 8px rgba(0,0,0,0.2); }
+  .h-top { display:flex; justify-content:space-between; align-items:center; }
+  .h-title { font-size:1.15rem; font-weight:800; letter-spacing:0.4px; }
+  .h-sub { font-size:0.75rem; opacity:0.85; }
+  .clock-box { text-align:right; font-variant-numeric:tabular-nums; }
+  #mClock { font-weight:800; font-size:1rem; }
+  #mDate { font-size:0.75rem; opacity:0.9; }
+  .tabs { display:flex; background:#fff; border-bottom:2px solid var(--bd); position:sticky; top:62px; z-index:90; }
+  .tab { flex:1; padding:12px 6px; text-align:center; font-weight:700; font-size:0.88rem; border:none; background:none; color:var(--mut); cursor:pointer; }
+  .tab.active { color:var(--g); border-bottom:3px solid var(--g); background:var(--gl); }
+  .wrap { padding:12px; max-width:640px; margin:0 auto; }
+  .card { background:var(--card); border-radius:14px; padding:14px; margin-bottom:12px; box-shadow:0 2px 6px rgba(0,0,0,0.06); border:1px solid #e2e8f0; }
+  .card h3 { margin:0 0 10px 0; font-size:1rem; color:var(--g); display:flex; justify-content:space-between; align-items:center; }
+  label { display:block; font-size:0.8rem; font-weight:700; color:var(--mut); margin-bottom:4px; }
+  input, select, textarea { width:100%; padding:12px; font-size:1rem; border:1.5px solid var(--bd); border-radius:10px; background:#fff; margin-bottom:10px; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--g); }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .posten-card { background:#f8fafc; border:1.5px solid #cbd5e1; border-left:5px solid var(--g); border-radius:12px; padding:12px; margin-bottom:12px; }
+  .p-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .badge { background:var(--g); color:#fff; padding:4px 10px; border-radius:20px; font-size:0.8rem; font-weight:700; }
+  .harv-box { background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:10px; margin-top:4px; }
+  .sub-bar { display:flex; justify-content:space-between; font-size:0.85rem; font-weight:700; padding-top:8px; margin-top:8px; border-top:1px dashed var(--bd); }
+  .btn { width:100%; padding:14px; border:none; border-radius:12px; font-size:1rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; }
+  .btn-g { background:var(--g); color:#fff; }
+  .btn-o { background:var(--o); color:#fff; }
+  .btn-s { background:#e2e8f0; color:var(--txt); }
+  .btn-del { background:#fee2e2; color:#b91c1c; border:none; border-radius:8px; padding:6px 10px; font-weight:700; font-size:0.8rem; }
+  .sum-line { display:flex; justify-content:space-between; padding:6px 0; font-size:0.95rem; }
+  .sum-big { font-size:1.25rem; font-weight:800; color:var(--g); border-top:2px solid var(--g); padding-top:10px; margin-top:6px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="h-top">
+    <div><div class="h-title">🌲 WALDMANN Mobil</div><div class="h-sub">Forst &amp; Holzliste • Creator: MARS</div></div>
+    <div class="clock-box"><div id="mClock">00:00:00</div><div id="mDate">--.--.----</div></div>
+  </div>
+</header>
+<div class="tabs">
+  <button class="tab active" id="t-erf" onclick="showTab('erf')">1. Erfassung</button>
+  <button class="tab" id="t-sum" onclick="showTab('sum')">2. Ergebnis</button>
+  <button class="tab" id="t-ord" onclick="showTab('ord')">3. Ordner (<span id="ordCnt">0</span>)</button>
+</div>
+<div class="wrap">
+  <div id="v-erf">
+    <div class="card">
+      <h3>📋 Schlag &amp; Auftraggeber <label style="margin:0;background:#e0f2fe;color:#0369a1;padding:6px 10px;border-radius:8px;cursor:pointer;">📂 PC-Datei<input type="file" accept=".json" onchange="loadJSON(event)" style="display:none;"></label></h3>
+      <label>Kunde / Waldbesitzer</label><input type="text" id="kundeName" placeholder="Name eingeben">
+      <div class="row2">
+        <div><label>Waldort / Schlag</label><input type="text" id="waldOrt" placeholder="z.B. Abt. 4 Nord"></div>
+        <div><label>Datum</label><input type="date" id="auftragDatum"></div>
+      </div>
+    </div>
+    <div class="card"><h3>🪵 Holzposten (Huber &amp; Direkt)</h3><div id="pList"></div><button type="button" class="btn btn-s" onclick="addP()">➕ Weiteren Posten hinzufügen</button></div>
+    <div class="card">
+      <h3>🚜 Harvester / Lohn (Gesamt)</h3>
+      <div class="row2">
+        <div><label>Kostenart</label><select id="globalHarvMode" onchange="calc()"><option value="pauschal">Pauschal (EUR)</option><option value="fm">Pro fm (EUR/fm)</option></select></div>
+        <div><label>Betrag (EUR)</label><input type="number" inputmode="decimal" step="0.01" id="globalHarvVal" placeholder="0.00" oninput="calc()"></div>
+      </div>
+      <label>Verrechnung</label><select id="harvCalcType" onchange="calc()"><option value="abzug">Abziehen (Holz minus Harvester)</option><option value="zuschlag">Aufschlagen (Holz + Harvester)</option></select>
+    </div>
+    <div class="card">
+      <h3>📝 Notizen im Wald</h3><textarea id="notizen" rows="3" placeholder="Polter-Nr., Rückegasse..."></textarea>
+      <button type="button" class="btn btn-g" onclick="saveAll()">💾 Speichern (Handy &amp; PC-Datei)</button>
+      <button type="button" class="btn btn-o" onclick="shareData()">📤 Per WhatsApp / E-Mail teilen</button>
+    </div>
+  </div>
+  <div id="v-sum" class="hidden">
+    <div class="card">
+      <h3>📊 Gesamtabrechnung</h3>
+      <div class="row2">
+        <div><label>Steuersatz (%)</label><input type="number" inputmode="decimal" step="0.1" id="taxRate" value="19" oninput="calc()"></div>
+        <div><label>Rechnungs-Nr.</label><input type="text" id="bkReNr" placeholder="2026-01"></div>
+      </div>
+      <div class="sum-line"><span>Gesamtmenge Holz:</span><strong id="totFm">0,00 fm</strong></div>
+      <div class="sum-line"><span>Holzwert Netto:</span><strong id="totHolz">0,00 EUR</strong></div>
+      <div class="sum-line"><span>Harvester / Lohn:</span><strong id="totHarv" style="color:#b45309;">0,00 EUR</strong></div>
+      <div class="sum-line"><span>Zwischensumme Netto:</span><strong id="totNetto">0,00 EUR</strong></div>
+      <div class="sum-line"><span id="totTaxLbl">Steuer (19 %):</span><strong id="totTax">0,00 EUR</strong></div>
+      <div class="sum-line sum-big"><span>Endergebnis Brutto:</span><span id="totBrutto">0,00 EUR</span></div>
+    </div>
+    <button type="button" class="btn btn-g" onclick="saveAll()">💾 Speichern &amp; PC-Datei erzeugen</button>
+    <button type="button" class="btn btn-o" onclick="shareData()">📤 Ergebnis versenden</button>
+  </div>
+  <div id="v-ord" class="hidden">
+    <div class="card"><h3>📁 Gespeicherte Wald-Aufträge</h3><div id="ordList"></div></div>
+  </div>
+</div>
+<script>
+var posten = [], SORTEN = ["Fichte","Kiefer","Buche","Eiche","Tanne","Lärche","Esche","Birke","Sonstiges"];
+function tick() {
+  var d = new Date();
+  document.getElementById("mClock").textContent = d.toLocaleTimeString("de-DE");
+  document.getElementById("mDate").textContent = d.toLocaleDateString("de-DE", {weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"});
+}
+setInterval(tick, 1000);
+function neuP() { return {sorte:"Fichte", mode:"huber", l:"", d:"", fm:"", preis:"", hMode:"fm", hVal:"", notiz:""}; }
+function addP() { posten.push(neuP()); drawP(); calc(); }
+function delP(i) { if (posten.length > 1) { posten.splice(i, 1); drawP(); calc(); } }
+function setP(i, k, v) { posten[i][k] = v; if (k === "mode") drawP(); calc(); }
+function drawP() {
+  var box = document.getElementById("pList"); box.innerHTML = "";
+  posten.forEach(function(p, i) {
+    var opts = SORTEN.map(function(s){ return '<option value="'+s+'"'+(p.sorte===s?' selected':'')+'>'+s+'</option>'; }).join("");
+    var mFields = p.mode === "huber"
+      ? '<div class="row2"><div><label>Länge (m)</label><input type="number" inputmode="decimal" step="0.1" placeholder="5.0" value="'+p.l+'" oninput="setP('+i+',\'l\',this.value)"></div><div><label>Mitten-Ø (cm)</label><input type="number" inputmode="decimal" step="1" placeholder="34" value="'+p.d+'" oninput="setP('+i+',\'d\',this.value)"></div></div>'
+      : '<label>Festmeter direkt (fm)</label><input type="number" inputmode="decimal" step="0.01" placeholder="12.50" value="'+p.fm+'" oninput="setP('+i+',\'fm\',this.value)">';
+    var d = document.createElement("div"); d.className = "posten-card";
+    d.innerHTML = '<div class="p-head"><span class="badge">Posten #'+(i+1)+'</span><button type="button" class="btn-del" onclick="delP('+i+')">Löschen</button></div>' +
+      '<div class="row2"><div><label>Baumsorte</label><select onchange="setP('+i+',\'sorte\',this.value)">'+opts+'</select></div><div><label>Messart</label><select onchange="setP('+i+',\'mode\',this.value)"><option value="huber"'+(p.mode==='huber'?' selected':'')+'>Huber (L &amp; Ø)</option><option value="manuell"'+(p.mode==='manuell'?' selected':'')+'>Festmeter direkt</option></select></div></div>' + mFields +
+      '<div class="row2"><div><label>Preis (EUR / fm)</label><input type="number" inputmode="decimal" step="0.01" placeholder="85.00" value="'+p.preis+'" oninput="setP('+i+',\'preis\',this.value)"></div><div><label>Güte / Polter</label><input type="text" placeholder="B/C" value="'+p.notiz+'" oninput="setP('+i+',\'notiz\',this.value)"></div></div>' +
+      '<div class="harv-box"><div class="row2"><div><label style="color:#92400e;">Harvester Art</label><select onchange="setP('+i+',\'hMode\',this.value)"><option value="fm"'+(p.hMode==='fm'?' selected':'')+'>EUR / fm</option><option value="pauschal"'+(p.hMode==='pauschal'?' selected':'')+'>Pauschal EUR</option></select></div><div><label style="color:#92400e;">Harvester (EUR)</label><input type="number" inputmode="decimal" step="0.01" placeholder="0.00" value="'+p.hVal+'" oninput="setP('+i+',\'hVal\',this.value)"></div></div></div>' +
+      '<div class="sub-bar"><span id="mfm_'+i+'">0,00 fm</span><span id="mhv_'+i+'" style="color:#b45309;">Harv: 0,00 €</span><span id="mhz_'+i+'">0,00 €</span></div>';
+    box.appendChild(d);
+  });
+}
+function f(n) { return n.toFixed(2).replace(".", ","); }
+function calcOne(p) {
+  var fm = p.mode === "huber" ? (Math.PI/4)*Math.pow((parseFloat(p.d)||0)/100,2)*(parseFloat(p.l)||0) : (parseFloat(p.fm)||0);
+  var hz = fm * (parseFloat(p.preis)||0), hv = parseFloat(p.hVal)||0;
+  return {fm:fm, hz:hz, hv: p.hMode==="fm" ? fm*hv : hv};
+}
+function calc() {
+  var tFm=0, tHz=0, tHvP=0;
+  posten.forEach(function(p, i) {
+    var r = calcOne(p); tFm += r.fm; tHz += r.hz; tHvP += r.hv;
+    if (document.getElementById("mfm_"+i)) {
+      document.getElementById("mfm_"+i).textContent = f(r.fm) + " fm";
+      document.getElementById("mhv_"+i).textContent = "Harv: " + f(r.hv) + " €";
+      document.getElementById("mhz_"+i).textContent = f(r.hz) + " €";
+    }
+  });
+  var gV = parseFloat(document.getElementById("globalHarvVal").value)||0;
+  var gH = document.getElementById("globalHarvMode").value==="fm" ? tFm*gV : gV;
+  var tHv = tHvP + gH, typ = document.getElementById("harvCalcType").value;
+  var netto = typ==="abzug" ? tHz - tHv : tHz + tHv;
+  var rate = parseFloat(document.getElementById("taxRate").value)||0, tax = netto * (rate/100), brutto = netto + tax;
+  document.getElementById("totFm").textContent = f(tFm) + " fm";
+  document.getElementById("totHolz").textContent = f(tHz) + " EUR";
+  document.getElementById("totHarv").textContent = (typ==="abzug"?"- ":"+ ") + f(tHv) + " EUR";
+  document.getElementById("totNetto").textContent = f(netto) + " EUR";
+  document.getElementById("totTaxLbl").textContent = "Steuer (" + rate.toString().replace(".",",") + " %):";
+  document.getElementById("totTax").textContent = f(tax) + " EUR";
+  document.getElementById("totBrutto").textContent = f(brutto) + " EUR";
+}
+function showTab(t) {
+  ["erf","sum","ord"].forEach(function(x){
+    document.getElementById("v-"+x).classList.toggle("hidden", x!==t);
+    document.getElementById("t-"+x).classList.toggle("active", x===t);
+  });
+  if (t==="ord") drawOrd();
+}
+function getObj() {
+  return { id:Date.now(), savedAt:new Date().toLocaleString("de-DE"), kundeName:document.getElementById("kundeName").value, waldOrt:document.getElementById("waldOrt").value, auftragDatum:document.getElementById("auftragDatum").value, globalHarvMode:document.getElementById("globalHarvMode").value, globalHarvVal:document.getElementById("globalHarvVal").value, harvCalcType:document.getElementById("harvCalcType").value, taxRate:document.getElementById("taxRate").value, bkReNr:document.getElementById("bkReNr").value, notizen:document.getElementById("notizen").value, posten:posten };
+}
+function setObj(o) {
+  ["kundeName","waldOrt","auftragDatum","globalHarvMode","globalHarvVal","harvCalcType","taxRate","bkReNr","notizen"].forEach(function(k){ if (o[k]!==undefined && document.getElementById(k)) document.getElementById(k).value = o[k]; });
+  posten = (o.posten && o.posten.length) ? o.posten : [neuP()]; drawP(); calc();
+}
+function saveAll() {
+  var arr = JSON.parse(localStorage.getItem("waldmannMobilFolder") || "[]"), obj = getObj();
+  arr.unshift(obj); localStorage.setItem("waldmannMobilFolder", JSON.stringify(arr)); drawOrd();
+  var fname = (obj.kundeName || "Waldmann_Mobil").replace(/[^a-zA-Z0-9_-]/g,"_") + "_" + (obj.auftragDatum || "Daten") + ".json";
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)], {type:"application/json"})); a.download = fname; a.click();
+  alert("Gespeichert im Handy-Ordner & als PC-Datei (" + fname + ") heruntergeladen!");
+}
+function shareData() {
+  var k = document.getElementById("kundeName").value || "Wald-Auftrag";
+  var txt = "WALDMANN Mobil (MARS)\nKunde: " + k + "\nWaldort: " + document.getElementById("waldOrt").value + "\nGesamtmenge: " + document.getElementById("totFm").textContent + "\nBrutto: " + document.getElementById("totBrutto").textContent;
+  if (navigator.share) navigator.share({ title:"WALDMANN - "+k, text:txt });
+  else window.location.href = "mailto:?subject=" + encodeURIComponent("WALDMANN - "+k) + "&body=" + encodeURIComponent(txt);
+}
+function drawOrd() {
+  var arr = JSON.parse(localStorage.getItem("waldmannMobilFolder") || "[]");
+  document.getElementById("ordCnt").textContent = arr.length;
+  var box = document.getElementById("ordList");
+  if (!arr.length) { box.innerHTML = "<p>Noch keine gespeicherten Aufträge.</p>"; return; }
+  box.innerHTML = arr.map(function(it, idx){
+    return '<div style="border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin-bottom:8px;"><strong>'+(it.kundeName||"Unbenannt")+'</strong> ('+(it.waldOrt||"-")+')<br><small style="color:#64748b;">'+it.savedAt+' • '+it.posten.length+' Posten</small><div class="row2" style="margin-top:8px;"><button type="button" class="btn btn-g" style="padding:8px;margin:0;font-size:0.85rem;" onclick="setObj(JSON.parse(localStorage.getItem(\'waldmannMobilFolder\'))['+idx+']);showTab(\'erf\')">Öffnen</button><button type="button" class="btn btn-s" style="padding:8px;margin:0;font-size:0.85rem;" onclick="delOrd('+idx+')">Löschen</button></div></div>';
+  }).join("");
+}
+function delOrd(i) {
+  if (!confirm("Eintrag löschen?")) return;
+  var arr = JSON.parse(localStorage.getItem("waldmannMobilFolder") || "[]"); arr.splice(i, 1);
+  localStorage.setItem("waldmannMobilFolder", JSON.stringify(arr)); drawOrd();
+}
+function loadJSON(ev) {
+  var f = ev.target.files[0]; if (!f) return;
+  var r = new FileReader(); r.onload = function(e) { setObj(JSON.parse(e.target.result)); alert("PC-Datei geladen!"); }; r.readAsText(f);
+}
+document.getElementById("auftragDatum").value = new Date().toISOString().split("T")[0];
+posten.push(neuP()); tick(); drawP(); calc(); drawOrd();
+
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+</script></body></html>
